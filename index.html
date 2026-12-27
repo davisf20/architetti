@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Architetti e architetture</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Architetti"><meta name="theme-color" content="#ffffff">
+<meta name="claude:search" content="Flashcard in italiano per studiare storia dell'architettura: architetti con personalità e stile, edifici con foto, epoca e descrizione. Si gira la scheda, si segna quanto la si sa e i progressi restano salvati. Ogni architetto ha un colore; un palazzo colorato mostra i progressi. Pagina bianca e moderna pensata per il telefono, simile a Anki o Quizlet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#141414;--soft:#5b5b5b;--line:#dcdcda;--pale:#f2f2f0}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(24px,5vw,32px);line-height:1.12;font-weight:600}
+h3{font-size:17px;font-weight:600}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid #0057B8;outline-offset:2px}
+img{display:block;max-width:100%}
+main{max-width:1080px;margin:auto;padding:28px 20px 110px}
+.btn{min-height:52px;padding:0 24px;background:var(--ink);color:#fff;font-weight:600;font-size:18px;text-align:center}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:disabled{opacity:.4}
+.link{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+
+nav{position:fixed;z-index:5;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1;max-width:220px;min-height:60px;text-align:center;font-weight:500;color:var(--soft);border-top:4px solid transparent}
+nav [aria-current]{color:var(--ink);font-weight:600;border-color:var(--ink)}
+
+/* inizio */
+.home{display:grid;gap:24px}
+.opts{display:grid;gap:10px;margin:18px 0}
+.seg{display:flex;background:var(--pale)}
+.seg button{flex:1;min-height:46px;padding:0 6px;text-align:center;font-weight:500}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.home .btn{width:100%}
+#st{margin:0 0 12px;font-size:15px;color:var(--soft)}#st.bad{color:#141414;background:#ffe08a;padding:12px 14px;font-weight:500}
+.count{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.count b{font-size:26px;font-weight:600;line-height:1}
+.house{border-top:8px solid var(--ink)}
+.floor{display:flex;gap:4px;padding:4px 4px 0;background:var(--ink)}
+.floor:last-of-type{padding-bottom:4px}
+.bay{flex:1;height:44px;position:relative;background:#fff;overflow:hidden}
+.bay i{position:absolute;inset:0;background:var(--c);opacity:.28}
+.bay b{position:absolute;inset:auto 0 0;height:var(--h);background:var(--c)}
+.feet{display:flex;justify-content:space-between;padding:0 6%;height:34px;border-bottom:3px solid var(--ink)}
+.feet i{width:6px;background:var(--ink)}
+.note{color:var(--soft);font-size:15px;margin-top:10px}
+@media(min-width:760px){.home{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;min-height:calc(100vh - 150px)}}
+
+/* cataloghi */
+.era{display:grid;gap:12px;margin-top:34px}
+.era>p{color:var(--soft);margin-top:-8px;max-width:60ch}
+.people{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.who{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:14px;min-height:84px;background:var(--c);color:var(--t);padding-right:14px}
+.who .pic{width:76px;height:84px;background:#0002;display:grid;place-items:center;font-size:32px;font-weight:600;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.who strong{display:block;font-size:19px;line-height:1.15;font-weight:600}
+.who span{font-size:15px;line-height:1.25;display:block;margin-top:3px}
+.works{display:grid;gap:14px 8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.work{display:block;align-self:start}
+.work .ph{aspect-ratio:4/3;background:var(--pale);border-bottom:8px solid var(--c);overflow:hidden}
+.work img{width:100%;height:100%;object-fit:cover}
+.work strong{display:block;font-weight:600;line-height:1.2;margin-top:7px}
+.work span{font-size:15px;color:var(--soft);line-height:1.25;display:block}
+.find{width:100%;min-height:50px;border:2px solid var(--ink);padding:0 14px;margin-top:16px;border-radius:0;background:#fff}
+
+/* studio */
+#study{position:fixed;inset:0;z-index:10;background:#fff;display:grid;grid-template-rows:auto 1fr auto}
+.top{display:flex;align-items:center;gap:14px;padding:6px 16px;max-width:760px;width:100%;margin:auto}
+.top button{min-height:44px;font-weight:500}
+.bar{flex:1;height:8px;background:var(--pale)}
+.bar i{display:block;height:100%;background:var(--ink)}
+.stage{min-height:0;padding:0 16px;max-width:760px;width:100%;margin:auto;height:100%}
+.card{height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--pale);-webkit-overflow-scrolling:touch}
+.card.turn{animation:t .22s ease-out}
+@keyframes t{from{transform:scaleX(.9);opacity:.3}}
+@media(prefers-reduced-motion:reduce){.card.turn{animation:none}}
+.front{display:grid;grid-template-rows:1fr auto;width:100%;height:100%;cursor:pointer}
+.front .im{min-height:0;display:grid;place-items:center;padding:10px;overflow:hidden}
+.front .im img{width:100%;height:100%;object-fit:contain}
+.ask{background:#fff;border:2px solid var(--line);border-top:0;padding:14px 16px}
+.ask p{color:var(--soft)}
+.face{background:var(--c);color:var(--t);display:grid;grid-template-rows:1fr auto;width:100%;height:100%;padding:20px;gap:18px;cursor:pointer}
+.face .im{min-height:0;display:grid;place-items:center;font-size:min(46vw,220px);font-weight:700;line-height:1;overflow:hidden}
+.face .im img{height:100%;width:100%;object-fit:contain}
+.face h2{font-size:clamp(30px,8vw,46px)}
+.foot{padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));max-width:760px;width:100%;margin:auto;display:flex;gap:8px;flex-wrap:wrap}
+.foot .btn{flex:1;padding:0 6px}
+.foot .btn small{display:block;font-weight:400;font-size:14px;line-height:1.1}
+.foot .rate{min-height:60px;font-size:17px;padding:0 2px;line-height:1.15}
+.hint{flex:none!important;width:64px;min-height:52px;background:var(--pale);box-shadow:inset 0 0 0 2px var(--line);text-align:center;font-size:14px;font-weight:500;line-height:1.05}
+
+/* retro e dettaglio */
+.back{background:#fff}
+.hero{background:var(--pale)}
+.hero img{width:100%;height:auto;max-height:min(38vh,420px);object-fit:contain}
+.band{background:var(--c);color:var(--t);padding:16px 18px 18px;display:grid;gap:4px}
+.band button{font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;justify-self:start}
+.band .face1{width:52px;height:52px;flex:none;overflow:hidden}
+.band.big{grid-template-columns:1fr auto;gap:14px;align-items:end}
+.band.big .pic{width:104px;height:124px;overflow:hidden}
+.info{padding:18px;display:grid;gap:16px;border:2px solid var(--line);border-top:0}
+.info h3{margin-bottom:2px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}
+.facts dt{color:var(--soft)}.facts dd{margin:0;font-weight:500}
+.trick{background:var(--pale);padding:14px 16px;font-size:19px;line-height:1.35;font-weight:500}
+.trick span{display:block;font-size:15px;color:var(--soft);font-weight:400}
+.sw{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.sw i{height:44px;background:var(--c)}
+dialog{border:0;padding:0;margin:auto;width:min(680px,100%);max-width:100%;height:100%;max-height:min(100%,920px);background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0009}
+.x{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;background:#fff;padding:4px 16px}
+.x button{min-height:48px;font-weight:600}
+#pd{height:auto}
+.pad{padding:8px 18px 24px;display:grid;gap:14px}
+textarea{width:100%;min-height:92px;border:2px solid var(--ink);padding:10px;font-size:16px;border-radius:0;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
+.end{padding:26px 20px;display:grid;gap:18px;background:#fff}
+</style></head><body>
+
+<main id="app">
+ <section id="v-studia" class="home">
+  <div>
+   <h1>Architetti e architetture</h1>
+   <div class="opts">
+    <div class="seg" role="group" aria-label="Che cosa studiare" id="s-kind"><button data-v="all">Tutto</button><button data-v="A">Architetti</button><button data-v="W">Architetture</button></div>
+    <div class="seg" role="group" aria-label="Quante schede" id="s-core"><button data-v="1">Più importanti</button><button data-v="0">Tutte le schede</button></div>
+   </div>
+   <p id="st" role="status"></p>
+   <button class="btn" id="go">Inizia</button>
+   <p class="note" id="gonote"></p>
+  </div>
+  <div>
+   <div class="count" id="count"></div>
+   <div class="house" id="house"></div>
+   <p class="note">Ogni piano è un'epoca, ogni finestra un architetto. La finestra si riempie del suo colore man mano che lo impari.</p>
+   <button class="link" id="openp">Progressi e altri dispositivi</button>
+  </div>
+ </section>
+ <section id="v-architetti" hidden><h1>Architetti</h1><div id="la"></div></section>
+ <section id="v-architetture" hidden><h1>Architetture</h1><label for="q" class="note" style="display:block">Cerca per edificio, architetto o città</label><input class="find" id="q" type="search" autocomplete="off" style="margin-top:4px"><div id="lw"></div></section>
+</main>
+<nav aria-label="Sezioni"><button data-t="studia">Studia</button><button data-t="architetti">Architetti</button><button data-t="architetture">Architetture</button></nav>
+
+<section id="study" hidden aria-label="Sessione di studio">
+ <div class="top"><button id="quit">Esci</button><div class="bar"><i id="pb"></i></div><span id="pn"></span><button id="undo">Annulla</button></div>
+ <div class="stage"><div class="card" id="card"></div></div>
+ <div class="foot" id="foot"></div>
+</section>
+
+<dialog id="dd" aria-label="Scheda"><div class="x"><button id="dback">Indietro</button><button id="dclose">Chiudi</button></div><div id="dbody" tabindex="-1" autofocus style="outline:0"></div></dialog>
+<dialog id="pd" aria-label="Progressi"><div class="x"><strong style="align-self:center">Progressi</strong><button id="pclose">Chiudi</button></div>
+ <div class="pad">
+  <p id="where"></p>
+  <h3>Passare a un altro dispositivo</h3>
+  <p>Copia il codice qui sotto e incollalo nella stessa finestra sull'altro telefono o computer.</p>
+  <button class="btn" id="copy">Copia il mio codice</button>
+  <label for="code">Codice ricevuto</label><textarea id="code" autocomplete="off" spellcheck="false"></textarea>
+  <button class="btn alt" id="load">Carica il codice</button>
+  <p id="pmsg" role="status"></p>
+  <button class="link" id="reset">Azzera i progressi</button>
+  <div class="row" id="sure" hidden><button class="btn" id="yes">Sì, azzera tutto</button><button class="btn alt" id="no">No, tienili</button></div>
+ </div></dialog>
+
+<script src="data.js"></script>
+<script>
+{
+const ERA=[
+ ['radici','Radici','Roma antica e Giappone: due modi opposti di pensare lo spazio.'],
+ ['settecento','Settecento e Neoclassicismo','Ragione, antichità riscoperta e forme pure.'],
+ ['ottocento','Ottocento','Neogotico, Arts and Crafts e città industriale.'],
+ ['protomoderno','Verso il moderno','Fine Ottocento e primo Novecento: acciaio, vetro, addio all\'ornamento.'],
+ ['moderno','Movimento Moderno','Circa 1920 – 1970: i maestri.'],
+ ['citta','Neorazionalismo e città','Dagli anni \'60: tipo, memoria, storia urbana.'],
+ ['berlino','Razionalismo tedesco','Dagli anni \'80: ordine, pietra, isolato urbano.'],
+ ['decostruttivismo','Decostruttivismo e ricerca','Dagli anni \'80: frammenti, tagli, movimento. Il punto fermo è la mostra al MoMA del 1988.'],
+ ['leggerezza','Leggerezza giapponese','Dagli anni \'90: pareti sottili e trasparenza.']];
+const $=i=>document.getElementById(i), {A,W}=DATA, KEY='architetti-flashcard-v1', N=15;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v>.04045?((v+.055)/1.055)**2.4:v/12.92).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+const AM={},WM={},ALL=[];
+for(const a of A){a.kind='A';a.x=lum(a.c)>.18?'#141414':'#fff';a.st=`--c:${a.c};--t:${a.x}`;a.w=[];a.era_=ERA.find(e=>e[0]===a.era);AM[a.id]=a;ALL.push(a)}
+for(const w of W){w.kind='W';w.ar=AM[w.a];w.ar.w.push(w);WM[w.id]=w;ALL.push(w)}
+for(const a of A)a.k=a.w.some(w=>w.k)?1:0;
+const card=id=>AM[id]||WM[id];
+const byEra=ERA.map(e=>A.filter(a=>a.era===e[0]));
+const img=(w,lazy)=>`<img src="i/${w.f}.webp" width="${w.s[0]}" height="${w.s[1]}" alt="${lazy?esc(w.t):'Edificio da riconoscere'}"${lazy?' loading="lazy"':''}>`;
+const pic=a=>a.p?`<img src="i/p${a.f}.webp" alt="" loading="lazy">`:esc(a.n.replace(/^(Scuola di |Charles |Peter |Bernard |Rem |John |Karl Friedrich |Giovanni Battista |Étienne-Louis )/,'')[0]);
+
+/* progressi: c = {id:[livello 1-3, quando]}, r = ultimo azzeramento */
+let P={v:1,r:0,c:{}},ses=null,kind='all',core='1',tab='studia',dbDoc=null,saveT=0,local=true;
+/* st = quando è cambiata la sessione; net = load | slow | ok | wait | off */
+let st=0,net='load',why='',savedAt=0,ready=false,tries=0,seen='',unsub=null;
+const clean=p=>{const o={v:1,r:+p?.r||0,c:{}};for(const[k,v]of Object.entries(p?.c||{}))if(card(k)&&Array.isArray(v)&&v[0]>=0&&v[0]<=3&&v[1]>o.r)o.c[k]=[+v[0],+v[1]];return o};
+const merge=(a,b)=>{b=clean(b);const r=Math.max(a.r,b.r),c={};for(const s of[a.c,b.c])for(const k in s)if(s[k][1]>r&&(!c[k]||s[k][1]>c[k][1]||(s[k][1]===c[k][1]&&s[k][0]>c[k][0])))c[k]=s[k];return{v:1,r,c}};
+const readL=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch{local=false;return null}};
+const okSes=s=>s&&Array.isArray(s.q)&&s.q.length&&s.q.every(card)&&s.total>0?{q:[...s.q],total:+s.total,done:+s.done||0,flip:!!s.flip,h:[],bad:(s.bad||[]).filter(card)}:null;
+const lite=()=>ses&&ses.q.length?{q:ses.q,total:ses.total,done:ses.done,flip:ses.flip,bad:ses.bad}:null;
+const body=()=>({v:1,r:P.r,c:P.c,s:{t:st,kind,core,ses:lite()}});
+const sig=d=>JSON.stringify([d.r,Object.keys(d.c).sort().map(k=>[k,d.c[k][0],d.c[k][1]]),d.s?.t||0]);
+function keep(){try{localStorage.setItem(KEY,JSON.stringify({...P,ses,kind,core,st}));local=true}catch{local=false}}
+function save(){st=Date.now();P=merge(P,readL()||{});keep();if(ready&&net!=='off')net='wait';state();later(700)}
+function later(ms){clearTimeout(saveT);if(ready)saveT=setTimeout(push,ms)}
+let busy=false;
+async function push(){
+ if(!ready||busy)return;const d=body(),k=sig(d);if(k===seen){net='ok';tries=0;state();return}
+ busy=true;let e=null;try{await dbDoc.set(JSON.parse(JSON.stringify(d)))}catch(x){e=x||{}}busy=false;
+ if(!e){seen=k;tries=0;net='ok';savedAt=Date.now();state();if(sig(body())!==k)later(100);return}
+ why=e.code||'errore';net='off';state();later(Math.min(30000,1500*2**tries++))}
+function take(s){
+ if(s.exists){const d=s.data();P=merge(P,d);const o=d.s;
+  if(o&&+o.t>st&&$('study').hidden){st=+o.t;ses=okSes(o.ses);if(['all','A','W'].includes(o.kind))kind=o.kind;core=o.core==='0'?'0':'1'}
+  seen=sig({r:+d.r||0,c:clean(d).c,s:o});keep()}
+ if(!s.metadata?.fromCache){ready=true;if(sig(body())===seen)net='ok';else{if(net!=='off'||!tries)net='wait';if(!tries)later(100)}}
+ state();if($('study').hidden&&tab==='studia')home()}
+async function cloud(){
+ const slow=setTimeout(()=>{if(net==='load'){net='slow';state()}},8000),stop=c=>{clearTimeout(slow);why=c;net='off';state()};
+ if(!window.claude?.use){clearTimeout(slow);navigator.storage?.persist?.().catch(()=>{});net='local';return state()}
+ try{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return stop('A2');
+  const id=await user.id();if(!id)return stop('A3');dbDoc=db.doc('data/users/'+id+'/progress')}catch{return stop('A4')}
+ const listen=()=>{unsub?.();unsub=dbDoc.onSnapshot(s=>{clearTimeout(slow);take(s)},e=>{why=e?.code||'A5';if(!ready)net='off';state();setTimeout(listen,8000)})};listen()}
+/* iOS può chiudere l'app appena va in secondo piano: invia subito quello che manca */
+const flush=()=>{if(ready){clearTimeout(saveT);push()}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();else if(ready)later(300)});addEventListener('pagehide',flush);addEventListener('online',flush);
+const icona=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function state(){const e=$('st'),t=new Date(savedAt).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+ e.className=net==='off'||net==='slow'?'bad':'';
+ const m=net==='local'?(!local?'Questo browser non permette di salvare. Prima di chiudere copia il codice da "Progressi e altri dispositivi".':icona?'Progressi salvati su questo telefono.':'Per studiare dal telefono, aggiungi questa pagina alla schermata Home e aprila sempre da lì: icona e browser tengono progressi separati.'):net==='ok'?`Progressi salvati nel tuo account Claude${savedAt?', ore '+t:''}.`:net==='wait'?'Salvataggio nel tuo account…':net==='load'?'Recupero i tuoi progressi…'
+  :net==='slow'?'Claude non risponde ancora: aspetta che i progressi compaiano prima di studiare.'
+  :why==='invalid_argument'?'Questo account non ha il permesso di salvare: serve l\'invito come Editor, con la stessa email usata per accedere. Intanto copia il codice da "Progressi e altri dispositivi".'
+  :ready?`Ultimo salvataggio non riuscito, riprovo da solo. Tieni aperta la pagina. (${why})`
+  :`I progressi non si salvano nel tuo account: su iPhone si cancellano quando chiudi l'app. Premi "Sign in" in alto, oppure copia il codice da "Progressi e altri dispositivi". (${why})`;
+ if(e.textContent!==m)e.textContent=m;if($('pd').open)where()}
+const lev=c=>P.c[c.id]?.[0]||0;
+
+/* inizio */
+const pool=()=>ALL.filter(c=>(kind==='all'||c.kind===kind)&&(core==='0'||c.k));
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function pick(list){const old=c=>P.c[c.id]?.[1]||0,rec=(l)=>list.filter(c=>lev(c)===l).sort((a,b)=>old(a)-old(b));
+ const r1=rec(1),fresh=mix(rec(0)).sort((a,b)=>b.k-a.k),r2=rec(2),r3=rec(3);
+ const q=[...r1.slice(0,6),...r2.slice(0,3),...fresh],rest=[...r1.slice(6),...r2.slice(3),...r3];
+ return mix([...q,...rest].slice(0,N))}
+function home(){
+ for(const[i,v]of[['s-kind',kind],['s-core',core]])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.v===v);
+ const p=pool(),n=[0,0,0,0];p.forEach(c=>n[lev(c)]++);
+ $('go').textContent=ses?`Riprendi la sessione`:`Inizia: ${Math.min(N,p.length)} schede`;
+ $('gonote').textContent=ses?`Sei alla scheda ${ses.done+1} di ${ses.total}. Cambia una scelta qui sopra per iniziarne una nuova.`:n[0]===p.length?`${p.length} schede in questo gruppo. Prima guarda, poi rispondi a voce, poi gira.`:`In questo gruppo: ${n[3]} le sai, ${n[2]} quasi, ${n[1]} da rivedere, ${n[0]} nuove.`;
+ const ok=ALL.filter(c=>lev(c)===3).length,rv=ALL.filter(c=>lev(c)===1||lev(c)===2).length;
+ $('count').innerHTML=`<span><b>${ok}</b> imparate su ${ALL.length}</span><span><b>${rv}</b> da ripassare</span>`;
+ $('house').innerHTML=[...byEra].reverse().map(f=>`<div class="floor">${f.map(a=>{const c=[a,...a.w],h=c.reduce((s,x)=>s+[0,.15,.5,1][lev(x)],0)/c.length*100;return`<button class="bay" data-a="${a.id}" style="${a.st};--h:${h}%" aria-label="${esc(a.n)}, ${Math.round(h)}% imparato" title="${esc(a.n)}"><i></i><b></b></button>`}).join('')}</div>`).join('')+'<div class="feet"><i></i><i></i><i></i><i></i><i></i></div>';
+}
+function archs(){$('la').innerHTML=ERA.map((e,i)=>`<div class="era"><h2>${e[1]}</h2><p>${e[2]}</p><div class="people">${byEra[i].map(a=>`<button class="who" data-a="${a.id}" style="${a.st}"><span class="pic" style="margin:0">${pic(a)}</span><span style="margin:0"><strong>${esc(a.n)}</strong><span>${esc(a.tag)}</span></span></button>`).join('')}</div></div>`).join('')}
+const thumb=w=>`<button class="work" data-w="${w.id}" style="${w.ar.st}"><div class="ph">${img(w,1)}</div><strong>${esc(w.t)}</strong><span>${esc(w.ar.n)}</span></button>`;
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function wrks(){const q=fold($('q').value.trim());let n=0;const h=ERA.map((e,i)=>{const l=byEra[i].flatMap(a=>a.w).filter(w=>!q||fold(w.t+' '+w.ar.n+' '+w.pl).includes(q));n+=l.length;return l.length?`<div class="era"><h2>${e[1]}</h2><div class="works">${l.map(thumb).join('')}</div></div>`:''}).join('');$('lw').innerHTML=n?h:'<p class="note">Nessuna architettura trovata. Prova con una parola sola.</p>'}
+function go(t,push=true){if(!['studia','architetti','architetture'].includes(t))t='studia';tab=t;
+ for(const b of document.querySelectorAll('nav button')){const on=b.dataset.t===t;on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('v-'+b.dataset.t).hidden=!on}
+ if(t==='studia')home();if(t==='architetti'&&!$('la').innerHTML)archs();if(t==='architetture'&&!$('lw').innerHTML)wrks();
+ if(push){if(location.hash!=='#'+t)location.hash=t;scrollTo(0,0)}}
+
+/* schede */
+const backW=(w,inCard)=>`<div class="back" style="${w.ar.st}"><div class="hero">${img(w,1).replace(' loading="lazy"','')}</div><div class="band"><h2>${esc(w.t)}</h2><button data-a="${w.a}"${inCard?' disabled style="color:inherit"':''}>${w.ar.p?`<span class="face1 pic">${pic(w.ar)}</span>`:''}${esc(w.ar.n)}</button></div><div class="info"><dl class="facts"><dt>Epoca</dt><dd>${esc(w.ep)}</dd><dt>Dove</dt><dd>${esc(w.pl)}</dd></dl><p>${esc(w.d)}</p><p class="trick"><span>Per ricordare</span>${esc(w.h)}</p></div></div>`;
+const backA=(a,inCard)=>`<div class="back" style="${a.st}"><div class="band big"><div><h2>${esc(a.n)}</h2><p>${esc(a.life)}</p><p style="font-weight:600">${esc(a.tag)}</p></div>${a.p?`<div class="pic">${pic(a)}</div>`:''}</div><div class="info"><dl class="facts"><dt>Epoca</dt><dd>${a.era_[1]}</dd></dl><div><h3>Personalità</h3><p>${esc(a.per)}</p></div><div><h3>Stile</h3><p>${esc(a.sty)}</p></div><p class="trick"><span>Per ricordare</span>${esc(a.hook)}</p><div class="sw"><i></i><p><strong>Il suo colore.</strong> ${esc(a.why)}</p></div>${inCard?`<div><h3>Opere da collegare</h3><p>${a.w.map(w=>esc(w.t)).join(', ')}</p></div>`:`<button class="btn" data-s="${a.id}">Studia ${a.w.length+1} schede</button><div><h3 style="margin-bottom:10px">Opere</h3><div class="works">${a.w.map(thumb).join('')}</div></div>`}</div></div>`;
+let stack=[];
+function show(id){stack.push(id);draw()}
+function draw(){const c=card(stack.at(-1));$('dbody').innerHTML=c.kind==='A'?backA(c):backW(c);$('dback').style.visibility=stack.length>1?'':'hidden';if(!$('dd').open)$('dd').showModal();$('dd').scrollTop=0}
+
+/* sessione: q = coda di id, h = passi per annullare */
+function start(list){ses={q:list.map(c=>c.id),total:list.length,done:0,flip:false,h:[],bad:[]};save();study()}
+function study(){
+ $('study').hidden=false;const C=$('card'),F=$('foot');$('pb').style.width=ses.done/ses.total*100+'%';$('pn').textContent=`${ses.done}/${ses.total}`;$('undo').style.visibility=ses.h.length?'':'hidden';
+ C.classList.remove('turn');void C.offsetWidth;C.classList.add('turn');C.scrollTop=0;
+ if(!ses.q.length){
+  const bad=ses.bad.map(card);
+  C.innerHTML=`<div class="end"><h2>Sessione finita</h2><p>${ses.total-bad.length} schede su ${ses.total} riconosciute al primo colpo.</p>${bad.length?`<div><h3 style="margin-bottom:10px">Da tenere d'occhio</h3><div class="works">${bad.map(c=>c.kind==='W'?thumb(c):`<button class="who" data-a="${c.id}" style="${c.st};grid-template-columns:1fr;padding:14px"><strong>${esc(c.n)}</strong></button>`).join('')}</div></div>`:'<p>Nessuna da rivedere: ottimo.</p>'}</div>`;
+  F.innerHTML='<button class="btn alt" data-r="fine">Fine</button><button class="btn" data-r="more">Altre 15</button>';return}
+ const c=card(ses.q[0]);
+ if(!ses.flip){
+  C.innerHTML=c.kind==='W'?`<div class="front" data-r="flip"><div class="im">${img(c)}</div><div class="ask"><h2>Che cos'è? Di chi è?</h2><p>Di che epoca, e perché è importante?</p></div></div>`
+   :`<div class="face" data-r="flip" style="${c.st}"><div class="im">${c.p?pic(c).replace(' loading="lazy"',''):pic(c)}</div><div><h2>${esc(c.n)}</h2><p>Che personalità ha? Qual è il suo stile? Quali opere ricordi?</p></div></div>`;
+  F.innerHTML=(c.kind==='W'?'<button class="hint" data-r="hint" aria-label="Mostra il colore dell\'architetto">Indizio colore</button>':'')+'<button class="btn" data-r="flip">Gira la scheda</button>';
+  const n=ses.q[1]&&card(ses.q[1]);if(n?.kind==='W')new Image().src=`i/${n.f}.webp`;
+ }else{
+  C.innerHTML=c.kind==='W'?backW(c,1):backA(c,1);
+  F.innerHTML='<button class="btn alt rate" data-r="1">Da rivedere</button><button class="btn alt rate" data-r="2">Quasi</button><button class="btn rate" data-r="3">La so</button>'}
+}
+function rate(l){const id=ses.q[0];ses.h.push({q:[...ses.q],done:ses.done,bad:[...ses.bad],id,old:P.c[id]||null});if(ses.h.length>30)ses.h.shift();
+ const missed=ses.bad.includes(id);P.c[id]=[l===3&&missed?2:l,Date.now()];ses.q.shift();
+ if(l===1){if(!missed)ses.bad.push(id);ses.q.splice(Math.min(4,ses.q.length),0,id)}else ses.done++;
+ ses.flip=false;save();study()}
+function undo(){const s=ses?.h.pop();if(!s)return;if(s.old)P.c[s.id]=[s.old[0],Date.now()];else P.c[s.id]=[0,Date.now()];Object.assign(ses,{q:s.q,done:s.done,bad:s.bad,flip:true});save();study()}
+function leave(){if(ses&&(!ses.q.length||(!ses.h.length&&!ses.done&&!ses.bad.length)))ses=null;$('study').hidden=true;save();home()}
+function act(r){if(!ses)return;if(r==='flip'){ses.flip=true;save();study()}else if(r==='hint'){const b=document.querySelector('.hint'),a=card(ses.q[0]).ar;b.style.cssText=`background:${a.c};color:${a.x}`;b.textContent='Di chi è?'}
+ else if(r==='fine'){ses=null;leave()}else if(r==='more')start(pick(pool()));else rate(+r)}
+
+/* codice per spostare i progressi: una cifra per scheda, nell'ordine di DATA (aggiungere nuove schede solo in fondo) */
+const where=()=>$('where').textContent=net==='local'&&local?'I progressi si salvano da soli su questo dispositivo. Il codice qui sotto serve per spostarli o tenerne una copia.':ready&&net!=='off'?'I progressi si salvano da soli nel tuo account Claude: li ritrovi ovunque accedi.':'I progressi ora sono solo su questo dispositivo. Su iPhone si cancellano quando chiudi l\'app: prima di uscire copia il codice qui sotto e tienilo nelle Note.';
+const code=()=>'ARCH-'+[...A,...W].map(c=>lev(c)).join('');
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-a],[data-w],[data-s],[data-r],[data-v]');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.t)go(d.t);else if(d.s){stack=[];$('dd').close();start(mix([AM[d.s],...AM[d.s].w]))}
+ else if(d.r)act(d.r);else if(d.v!=null){if(b.parentNode.id==='s-kind')kind=d.v;else core=d.v;ses=null;save();home()}
+ else show(d.a||d.w)});
+$('go').onclick=()=>ses?study():start(pick(pool()));
+$('quit').onclick=leave;$('undo').onclick=undo;$('q').oninput=wrks;
+$('dback').onclick=()=>{stack.pop();draw()};$('dclose').onclick=()=>$('dd').close();$('dd').addEventListener('close',()=>stack=[]);
+$('dd').onclick=e=>{if(e.target===$('dd'))$('dd').close()};
+$('openp').onclick=()=>{where();$('pmsg').textContent='';$('sure').hidden=true;$('pd').showModal()};$('pclose').onclick=()=>$('pd').close();
+$('copy').onclick=async()=>{const t=code();try{await navigator.clipboard.writeText(t);$('pmsg').textContent='Codice copiato.'}catch{$('code').value=t;$('code').select();$('pmsg').textContent='Copia non riuscita: il codice è nel riquadro, selezionalo e copialo a mano.'}};
+$('load').onclick=()=>{const m=$('code').value.trim().match(/^ARCH-([0-3]+)$/);if(!m){$('pmsg').textContent='Codice non valido. Deve iniziare con ARCH- e contenere solo cifre.';return}
+ let n=0;const l=[...A,...W],now=Date.now();[...m[1]].forEach((x,i)=>{if(l[i]&&+x>lev(l[i])){P.c[l[i].id]=[+x,now];n++}});save();home();$('pmsg').textContent=n?`Fatto: ${n} schede aggiornate.`:'Qui i progressi sono già uguali o più avanti.'};
+$('reset').onclick=()=>$('sure').hidden=false;$('no').onclick=()=>$('sure').hidden=true;
+$('yes').onclick=()=>{P={v:1,r:Date.now(),c:{}};ses=null;save();home();$('sure').hidden=true;$('pmsg').textContent='Progressi azzerati.'};
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+addEventListener('keydown',e=>{if($('study').hidden||$('dd').open||e.metaKey||e.ctrlKey)return;if(e.key==='Escape')return leave();if(!ses?.q.length)return;
+ if((e.key===' '||e.key==='Enter')&&!ses.flip&&e.target.tagName!=='BUTTON'){e.preventDefault();act('flip')}else if(ses.flip&&'123'.includes(e.key))rate(+e.key)});
+
+function boot(d){const s=d?.P?d:readL();if(s){P=merge(P,s.P||s);kind=['all','A','W'].includes(s.kind)?s.kind:'all';core=s.core==='0'?'0':'1';
+  st=+s.st||0;const o=okSes(s.ses);if(o){ses=o;if(Array.isArray(s.ses.h))ses.h=s.ses.h}}
+ state();go(location.hash.slice(1)||'studia',false);if(d?.open&&ses)study();cloud()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({P,ses,kind,core,st,open:!$('study').hidden}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
