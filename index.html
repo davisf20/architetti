@@ -80,6 +80,10 @@ nav [aria-current]{color:#fff;font-weight:600}nav [aria-current]::before{scale:1
 .seg{display:flex;background:var(--pale)}
 .seg button{flex:1;min-height:48px;padding:0 6px;text-align:center;font-weight:500;transition:background .2s,color .2s}
 .seg [aria-pressed=true]{background:var(--ink);color:#fff}
+#s-lev button{min-height:84px;padding:10px 2px;font-size:15px;line-height:1.15}
+#s-lev b{display:block;font-size:26px;line-height:1.1}
+#s-lev button:disabled{opacity:.35}
+#go:disabled{background:var(--pale);color:var(--soft);box-shadow:none}
 .dock{position:fixed;z-index:4;inset:auto 0 calc(62px + env(safe-area-inset-bottom,0px));background:var(--ink);padding:10px 12px 4px}
 .dock .btn{width:100%;background:var(--sun);color:var(--ink);font-size:20px;min-height:56px}
 .note{color:var(--soft);font-size:15px}
@@ -207,6 +211,8 @@ textarea{width:100%;min-height:92px;border:2px solid var(--ink);padding:10px;fon
    <p class="note" id="gonote"></p>
    <div class="seg" role="group" aria-label="Che cosa studiare" id="s-kind"><button data-v="all">Tutto</button><button data-v="A">Architetti</button><button data-v="W">Architetture</button></div>
    <div class="seg" role="group" aria-label="Quante schede" id="s-core"><button data-v="1">Più importanti</button><button data-v="0">Tutte le schede</button></div>
+   <div class="seg" role="group" aria-label="Quale stato ripassare" id="s-lev"><button data-v="0"><b></b>Nuove</button><button data-v="1"><b></b>Da rivedere</button><button data-v="2"><b></b>Quasi</button><button data-v="3"><b></b>Le so</button></div>
+   <p class="note" id="levnote"></p>
    <p class="note">Ogni tassello è una scheda e prende il colore del suo architetto man mano che la impari. Ogni piano è un'epoca, con le finestre del suo tempo: si parte dagli archi di Roma e si sale.</p>
    <button class="link" id="openp">Progressi e altri dispositivi</button>
   </div>
@@ -264,7 +270,7 @@ const img=(w,lazy)=>`<img src="i/${w.f}.webp" width="${w.s[0]}" height="${w.s[1]
 const pic=a=>a.p?`<img src="i/p${a.f}.webp" alt="" loading="lazy">`:esc(a.n.replace(/^(Scuola di |Charles |Peter |Bernard |Rem |John |Karl Friedrich |Giovanni Battista |Étienne-Louis )/,'')[0]);
 
 /* progressi: c = {id:[livello 1-3, quando]}, r = ultimo azzeramento */
-let P={v:1,r:0,c:{}},ses=null,kind='all',core='1',tab='studia',dbDoc=null,saveT=0,local=true;
+let P={v:1,r:0,c:{}},ses=null,kind='all',core='1',lv='',tab='studia',dbDoc=null,saveT=0,local=true;
 /* st = quando è cambiata la sessione; net = load | slow | ok | wait | off */
 let st=0,net='load',why='',savedAt=0,ready=false,tries=0,seen='',unsub=null;
 const clean=p=>{const o={v:1,r:+p?.r||0,c:{}};for(const[k,v]of Object.entries(p?.c||{}))if(card(k)&&Array.isArray(v)&&v[0]>=0&&v[0]<=3&&v[1]>o.r)o.c[k]=[+v[0],+v[1]];return o};
@@ -274,7 +280,7 @@ const okSes=s=>s&&Array.isArray(s.q)&&s.q.length&&s.q.every(card)&&s.total>0?{q:
 const lite=()=>ses&&ses.q.length?{q:ses.q,total:ses.total,done:ses.done,flip:ses.flip,bad:ses.bad,ok:ses.ok}:null;
 const body=()=>({v:1,r:P.r,c:P.c,s:{t:st,kind,core,ses:lite()}});
 const sig=d=>JSON.stringify([d.r,Object.keys(d.c).sort().map(k=>[k,d.c[k][0],d.c[k][1]]),d.s?.t||0]);
-function keep(){try{localStorage.setItem(KEY,JSON.stringify({...P,ses,kind,core,st}));local=true}catch{local=false}}
+function keep(){try{localStorage.setItem(KEY,JSON.stringify({...P,ses,kind,core,lv,st}));local=true}catch{local=false}}
 function save(){st=Date.now();P=merge(P,readL()||{});keep();if(ready&&net!=='off')net='wait';state();later(700)}
 function later(ms){clearTimeout(saveT);if(ready)saveT=setTimeout(push,ms)}
 let busy=false;
@@ -310,17 +316,21 @@ function state(){const e=$('st'),t=new Date(savedAt).toLocaleTimeString('it-IT',
 const lev=c=>P.c[c.id]?.[0]||0;
 
 /* inizio */
-const pool=()=>ALL.filter(c=>(kind==='all'||c.kind===kind)&&(core==='0'||c.k));
+/* lv = stati scelti a mano, es. '23'; vuoto = decide l'app */
+const okLv=s=>[...'0123'].filter(x=>String(s||'').includes(x)).join('');
+const group=()=>ALL.filter(c=>(kind==='all'||c.kind===kind)&&(core==='0'||c.k));
+const pool=()=>group().filter(c=>!lv||lv.includes(lev(c)));
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function pick(list){const old=c=>P.c[c.id]?.[1]||0,rec=(l)=>list.filter(c=>lev(c)===l).sort((a,b)=>old(a)-old(b));
  const r1=rec(1),fresh=mix(rec(0)).sort((a,b)=>b.k-a.k),r2=rec(2),r3=rec(3);
+ if(lv){const l=[fresh,r1,r2,r3].filter(x=>x.length),o=[];for(let i=0;o.length<N&&l.some(x=>i<x.length);i++)for(const x of l)if(i<x.length)o.push(x[i]);return mix(o.slice(0,N))}
  const q=[...r1.slice(0,6),...r2.slice(0,3),...fresh],rest=[...r1.slice(6),...r2.slice(3),...r3];
  return mix([...q,...rest].slice(0,N))}
 const ROWS={radici:1,settecento:1,ottocento:1,protomoderno:2,moderno:4,citta:3,berlino:1,decostruttivismo:3,leggerezza:1};
 const col=id=>{const c=card(id);return(c.ar||c).c};
 let shown=null;
 function wall(){const H=$('house');
- const nx=pool().find(c=>lev(c)<3);$('crane').style.setProperty('--nx',nx?(nx.ar||nx).c:'#ffd400');
+ const nx=group().find(c=>lev(c)<3);$('crane').style.setProperty('--nx',nx?(nx.ar||nx).c:'#ffd400');
  if(!H.firstChild){
   H.innerHTML=ERA.map((e,i)=>[e,i]).reverse().map(([e,i])=>`<div class="floor e-${e[0]}" style="--n:${i}"><div class="beam">${e[1]}</div><div class="bays">${byEra[i].map(a=>{const c=[a,...a.w],k=Math.ceil(c.length/ROWS[e[0]]);return`<button class="bay" data-a="${a.id}" style="${a.st};flex:${k} 1 ${k*3}px" title="${esc(a.n)}">${c.map(x=>`<i data-id="${x.id}" style="flex-basis:calc(${100/k}% - 2px)"></i>`).join('')}</button>`}).join('')}</div></div>`).join('');
   const l=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -332,9 +342,12 @@ function wall(){const H=$('house');
  shown=Object.fromEntries(ALL.map(c=>[c.id,lev(c)]));if(n)scrollTo({top:0})}
 function home(){
  for(const[i,v]of[['s-kind',kind],['s-core',core]])for(const b of $(i).children)b.setAttribute('aria-pressed',b.dataset.v===v);
- const p=pool(),n=[0,0,0,0];p.forEach(c=>n[lev(c)]++);
- $('go').textContent=ses?`Riprendi la sessione`:`Inizia: ${Math.min(N,p.length)} schede`;
- $('gonote').textContent=ses?`Sei alla scheda ${ses.done+1} di ${ses.total}. Cambia una scelta qui sotto per iniziarne una nuova.`:n[0]===p.length?`${p.length} schede in questo gruppo. Prima guarda, poi rispondi a voce, poi gira.`:`In questo gruppo: ${n[3]} le sai, ${n[2]} quasi, ${n[1]} da rivedere, ${n[0]} nuove.`;
+ const g=group(),p=pool(),n=[0,0,0,0],m=Math.min(N,p.length);g.forEach(c=>n[lev(c)]++);
+ for(const b of $('s-lev').children){const v=b.dataset.v,on=lv.includes(v);b.setAttribute('aria-pressed',on);b.firstChild.textContent=n[v];b.disabled=!n[v]&&!on}
+ $('levnote').textContent=lv?'Tocca di nuovo uno stato per toglierlo.':'Tocca uno o più stati per ripassare solo quelli.';
+ $('go').disabled=!ses&&!m;
+ $('go').textContent=ses?`Riprendi la sessione`:!m?'Nessuna scheda':lv&&!lv.includes('0')?`Ripassa: ${m} ${m===1?'scheda':'schede'}`:`Inizia: ${m} ${m===1?'scheda':'schede'}`;
+ $('gonote').textContent=ses?`Sei alla scheda ${ses.done+1} di ${ses.total}. Cambia una scelta qui sotto per iniziarne una nuova.`:!m?'In questo gruppo non ci sono schede nello stato scelto. Scegline un altro qui sotto.':lv?`${lv.length>1?'Stati scelti':'Stato scelto'}: ${[...lv].map(x=>['nuove','da rivedere','quasi','le so'][x]).join(', ')}. ${p.length>N?`Sono ${p.length}, ${N} per volta${lv.includes('0')?'':': prima quelle che non vedi da più tempo'}.`:''}`:n[0]===g.length?`${g.length} schede in questo gruppo. Prima guarda, poi rispondi a voce, poi gira.`:'Decide l\'app: prima quelle da rivedere, poi le quasi imparate e le nuove.';
  const ok=ALL.filter(c=>lev(c)===3).length,rv=ALL.filter(c=>lev(c)===1||lev(c)===2).length;
  $('count').innerHTML=`<span><b>${ok}</b> imparate su ${ALL.length}</span><span><b>${rv}</b> da ripassare</span>`;
  wall();
@@ -372,7 +385,7 @@ function study(){
  if(!ses.q.length){
   const bad=ses.bad.map(card);
   C.innerHTML=`<div class="end"><h2>Sessione finita</h2><div class="brk" aria-hidden="true">${(ses.ok.length?ses.ok:[]).map((id,i)=>`<i style="--n:${i};--b:${col(id)}"></i>`).join('')}</div><div><div class="n">${ses.total-bad.length}/${ses.total}</div><p>schede riconosciute al primo colpo.</p></div>${bad.length?`<div><h3 style="margin-bottom:10px">Da tenere d'occhio</h3><div class="works">${bad.map(c=>c.kind==='W'?thumb(c):poster(c)).join('')}</div></div>`:'<p>Nessuna da rivedere: ottimo.</p>'}</div>`;
-  F.innerHTML='<button class="btn alt" data-r="fine">Torna al palazzo</button><button class="btn" data-r="more">Altre 15</button>';return}
+  const m=Math.min(N,pool().length);F.innerHTML='<button class="btn alt" data-r="fine">Torna al palazzo</button>'+(m?`<button class="btn" data-r="more">${m===1?'Un\'altra':'Altre '+m}</button>`:'');return}
  const c=card(ses.q[0]);
  if(!ses.flip){
   C.innerHTML=c.kind==='W'?`<div class="front" data-r="flip"><div class="im">${img(c)}</div><div class="ask"><h2>Che cos'è? Di chi è?</h2><p>Di che epoca, e perché è importante?</p></div></div>`
@@ -388,7 +401,7 @@ function rate(l){const id=ses.q[0];ses.h.push({q:[...ses.q],done:ses.done,bad:[.
  if(l===1){if(!missed)ses.bad.push(id);ses.q.splice(Math.min(4,ses.q.length),0,id)}else{ses.done++;ses.ok.push(id);fly(id)}
  ses.flip=false;save();study()}
 function undo(){const s=ses?.h.pop();if(!s)return;if(s.old)P.c[s.id]=[s.old[0],Date.now()];else P.c[s.id]=[0,Date.now()];Object.assign(ses,{q:s.q,done:s.done,bad:s.bad,ok:s.ok||[],flip:true});save();study()}
-function leave(){if(ses&&(!ses.q.length||(!ses.h.length&&!ses.done&&!ses.bad.length)))ses=null;$('study').hidden=true;save();home()}
+function leave(){if(ses&&(!ses.q.length||(!ses.h.length&&!ses.done&&!ses.bad.length)))ses=null;$('study').hidden=true;if(!pool().length)lv='';save();home()}
 function act(r){if(!ses)return;if(r==='flip'){ses.flip=true;save();study()}else if(r==='hint'){const b=document.querySelector('.hint'),a=card(ses.q[0]).ar;b.style.cssText=`background:${a.c};color:${a.x}`;b.textContent='Di chi è?'}
  else if(r==='fine'){ses=null;leave()}else if(r==='more')start(pick(pool()));else rate(+r)}
 
@@ -398,7 +411,7 @@ const code=()=>'ARCH-'+[...A,...W].map(c=>lev(c)).join('');
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-a],[data-w],[data-s],[data-r],[data-v]');if(!b||b.disabled)return;const d=b.dataset;
  if(d.t)go(d.t);else if(d.s){stack=[];$('dd').close();start(mix([AM[d.s],...AM[d.s].w]))}
- else if(d.r)act(d.r);else if(d.v!=null){if(b.parentNode.id==='s-kind')kind=d.v;else core=d.v;ses=null;save();home()}
+ else if(d.r)act(d.r);else if(d.v!=null){const g=b.parentNode.id;if(g==='s-kind')kind=d.v;else if(g==='s-core')core=d.v;else lv=okLv(lv.includes(d.v)?lv.replace(d.v,''):lv+d.v);ses=null;save();home()}
  else show(d.a||d.w)});
 $('go').onclick=()=>ses?study():start(pick(pool()));
 $('quit').onclick=leave;$('undo').onclick=undo;$('q').oninput=wrks;
@@ -409,15 +422,15 @@ $('copy').onclick=async()=>{const t=code();try{await navigator.clipboard.writeTe
 $('load').onclick=()=>{const m=$('code').value.trim().match(/^ARCH-([0-3]+)$/);if(!m){$('pmsg').textContent='Codice non valido. Deve iniziare con ARCH- e contenere solo cifre.';return}
  let n=0;const l=[...A,...W],now=Date.now();[...m[1]].forEach((x,i)=>{if(l[i]&&+x>lev(l[i])){P.c[l[i].id]=[+x,now];n++}});save();home();$('pmsg').textContent=n?`Fatto: ${n} schede aggiornate.`:'Qui i progressi sono già uguali o più avanti.'};
 $('reset').onclick=()=>$('sure').hidden=false;$('no').onclick=()=>$('sure').hidden=true;
-$('yes').onclick=()=>{P={v:1,r:Date.now(),c:{}};ses=null;save();home();$('sure').hidden=true;$('pmsg').textContent='Progressi azzerati.'};
+$('yes').onclick=()=>{P={v:1,r:Date.now(),c:{}};ses=null;lv='';save();home();$('sure').hidden=true;$('pmsg').textContent='Progressi azzerati.'};
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 addEventListener('keydown',e=>{if($('study').hidden||$('dd').open||e.metaKey||e.ctrlKey)return;if(e.key==='Escape')return leave();if(!ses?.q.length)return;
  if((e.key===' '||e.key==='Enter')&&!ses.flip&&e.target.tagName!=='BUTTON'){e.preventDefault();act('flip')}else if(ses.flip&&'123'.includes(e.key))rate(+e.key)});
 
-function boot(d){const s=d?.P?d:readL();if(s){P=merge(P,s.P||s);kind=['all','A','W'].includes(s.kind)?s.kind:'all';core=s.core==='0'?'0':'1';
-  st=+s.st||0;const o=okSes(s.ses);if(o){ses=o;if(Array.isArray(s.ses.h))ses.h=s.ses.h}}
+function boot(d){const s=d?.P?d:readL();if(s){P=merge(P,s.P||s);kind=['all','A','W'].includes(s.kind)?s.kind:'all';core=s.core==='0'?'0':'1';lv=okLv(s.lv);
+  st=+s.st||0;const o=okSes(s.ses);if(o){ses=o;if(Array.isArray(s.ses.h))ses.h=s.ses.h}if(!pool().length)lv=''}
  state();go(location.hash.slice(1)||'studia',false);if(d?.open&&ses)study();cloud()}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({P,ses,kind,core,st,open:!$('study').hidden}));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({P,ses,kind,core,lv,st,open:!$('study').hidden}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
